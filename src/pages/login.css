@@ -1,0 +1,182 @@
+/* ============================= */
+/* Berariw Login CSS - Scoped    */
+/* Prefix: brw-                 */
+/* ============================= */
+
+.brw-login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg,#2f80ed,#56ccf2);
+  position: relative;
+}
+
+.brw-login-decoration .brw-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+
+.brw-circle-1 { width: 150px; height: 150px; top: -40px; left: -40px; }
+.brw-circle-2 { width: 100px; height: 100px; bottom: 30px; right: -20px; }
+.brw-circle-3 { width: 200px; height: 200px; bottom: -60px; left: 50%; transform: translateX(-50%); }
+
+.brw-login-card {
+  background: #fff;
+  border-radius: 25px;
+  max-width: 400px;
+  width: 100%;
+  padding: 40px 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+  animation: brw-fade-in 0.5s ease;
+}
+
+@keyframes brw-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brw-shake {
+  animation: brw-shake-anim 0.3s;
+}
+
+@keyframes brw-shake-anim {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.brw-login-header { text-align: center; margin-bottom: 25px; }
+.brw-logo-wrapper { position: relative; display: inline-block; margin-bottom: 10px; }
+.brw-logo-glow { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: rgba(47,128,237,0.3); top: -10px; left: -10px; z-index: 0; }
+.brw-logo { font-size: 42px; z-index: 1; position: relative; }
+.brw-app-name { font-size: 24px; font-weight: 600; margin: 0; }
+.brw-login-title { font-size: 18px; margin: 5px 0; }
+.brw-login-subtitle { font-size: 14px; color: #555; }
+
+.brw-login-form { display: flex; flex-direction: column; gap: 18px; }
+
+.brw-input-group { display: flex; align-items: center; gap: 10px; position: relative; }
+.brw-input-icon { font-size: 18px; }
+.brw-input-field-wrapper { position: relative; flex: 1; }
+
+.brw-form-input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.brw-form-input:focus { border-color: #2f80ed; box-shadow: 0 0 0 3px rgba(47,128,237,0.15); }
+
+.brw-input-label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #999;
+  font-size: 13px;
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+
+.brw-form-input:focus + .brw-input-label,
+.brw-filled + .brw-input-label {
+  top: -8px;
+  left: 8px;
+  background: #fff;
+  font-size: 11px;
+  color: #2f80ed;
+  padding: 0 4px;
+}
+
+.brw-password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.brw-forgot-password { text-align: right; }
+.brw-forgot-link { font-size: 13px; color: #2f80ed; text-decoration: none; }
+.brw-forgot-link:hover { text-decoration: underline; }
+
+.brw-error-message { background: #ffe6e6; color: #c0392b; padding: 10px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+
+.brw-login-button {
+  background: #2f80ed;
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.brw-login-button:hover { background: #1e6fd8; }
+
+.brw-divider { display: flex; align-items: center; gap: 8px; text-align: center; margin: 10px 0; }
+.brw-divider-line { flex: 1; height: 1px; background: #ddd; }
+.brw-divider-text { font-size: 12px; color: #555; }
+
+.brw-create-account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 10px 18px;
+  margin-top: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  color: lch(98.11% 2.89 261.77);
+    background: #2f80ed;
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.brw-create-account-button:hover {
+  background: #2f80ed;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Active (when clicked) */
+.brw-create-account-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(47, 128, 237, 0.2);
+}
+
+/* Focus for accessibility */
+.brw-create-account-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.3);
+}
+
+.brw-create-account-button:hover { text-decoration: underline; }
+
+.brw-terms-text { font-size: 11px; text-align: center; color: #555; margin-top: 12px; }
+.brw-terms-link { color: #2f80ed; text-decoration: none; background-color: lightgrey; }
+.brw-terms-link:hover { text-decoration: underline; }

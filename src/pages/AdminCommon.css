@@ -1,0 +1,971 @@
+/* Admincommon.css */
+
+/* ==================== GLOBAL RESET & VARIABLES ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #4361ee;
+  --primary-hover: #3a56d4;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --info-color: #3b82f6;
+  --secondary-color: #6b7280;
+  --light-bg: #f9fafb;
+  --dark-bg: #1f2937;
+  --border-color: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --transition: all 0.2s ease;
+  --header-height: 70px;
+  --mobile-breakpoint: 768px;
+  --tablet-breakpoint: 1024px;
+}
+
+/* ==================== MAIN CONTAINER ==================== */
+.admin-listings-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* ==================== HEADER SECTION ==================== */
+.admin-listings-header {
+  background: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  flex-shrink: 0;
+  min-height: var(--header-height);
+}
+
+.admin-listings-header-left h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.admin-listings-header-left p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.admin-listings-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-listings-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-listings-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-listings-btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.admin-listings-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.admin-listings-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.admin-listings-btn-outline:hover:not(:disabled) {
+  background: var(--light-bg);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.admin-listings-btn-warning {
+  background: var(--warning-color);
+  color: white;
+}
+
+.admin-listings-btn-warning:hover:not(:disabled) {
+  background: #e68a00;
+}
+
+.admin-listings-btn-danger {
+  background: var(--danger-color);
+  color: white;
+}
+
+.admin-listings-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.admin-listings-btn-cancel {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.admin-listings-btn-cancel:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+/* ==================== SCROLLABLE CONTENT AREA ==================== */
+.admin-listings-content-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) var(--border-color);
+}
+
+.admin-listings-content-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.admin-listings-content-scrollable::-webkit-scrollbar-track {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.admin-listings-content-scrollable::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.admin-listings-content-scrollable::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+/* ==================== FILTERS SECTION ==================== */
+.admin-listings-filters-section {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-listings-filter-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.admin-listings-filter-group {
+  flex: 1;
+  min-width: 150px;
+}
+
+.admin-listings-filter-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.admin-listings-filter-group select,
+.admin-listings-filter-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+.admin-listings-filter-group select:focus,
+.admin-listings-filter-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.1);
+}
+
+.admin-listings-search-group {
+  flex: 2;
+  display: flex;
+  gap: 0.5rem;
+  min-width: 200px;
+}
+
+.admin-listings-search-group input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.admin-listings-search-btn {
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.admin-listings-search-btn:hover {
+  background: var(--primary-hover);
+}
+
+.admin-listings-refresh-btn {
+  padding: 0.5rem 1rem;
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+.admin-listings-refresh-btn:hover:not(:disabled) {
+  background: var(--border-color);
+}
+
+.admin-listings-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== STATS BAR ==================== */
+.admin-listings-stats-bar {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.admin-listings-stats-bar span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-listings-stats-bar span::before {
+  content: '•';
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  line-height: 0;
+}
+
+/* ==================== ALERTS ==================== */
+.admin-listings-alert {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-listings-alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.admin-listings-alert-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.admin-listings-alert button {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.5;
+  transition: var(--transition);
+}
+
+.admin-listings-alert button:hover {
+  opacity: 1;
+}
+
+/* ==================== TABLE CONTAINER ==================== */
+.admin-listings-table-container {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== TABLE STYLES ==================== */
+.admin-listings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.admin-listings-table thead {
+  background: var(--light-bg);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.admin-listings-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.admin-listings-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.admin-listings-table tbody tr {
+  transition: var(--transition);
+}
+
+.admin-listings-table tbody tr:hover {
+  background: var(--light-bg);
+}
+
+/* ==================== BADGES ==================== */
+.admin-listings-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.admin-listings-badge-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-listings-badge-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-listings-badge-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-listings-badge-info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.admin-listings-badge-secondary {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.admin-listings-badge-light {
+  background: #ffffff;
+  color: #6b7280;
+  border: 1px solid var(--border-color);
+}
+
+/* ==================== TYPE BADGES ==================== */
+.admin-listings-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.admin-listings-type-badge.car {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.admin-listings-type-badge.house {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-listings-type-badge.other {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+/* ==================== LISTING LOCATION ==================== */
+.admin-listings-listing-location {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ==================== ACTION BUTTONS ==================== */
+.admin-listings-listing-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.admin-listings-btn-view {
+  padding: 0.5rem;
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.admin-listings-btn-view:hover {
+  background: var(--border-color);
+  transform: scale(1.05);
+}
+
+/* ==================== DROPDOWN MENU ==================== */
+.admin-listings-action-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.admin-listings-btn-more {
+  padding: 0.5rem 0.75rem;
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.admin-listings-btn-more:hover {
+  background: var(--border-color);
+}
+
+.admin-listings-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  min-width: 180px;
+  z-index: 1000;
+  display: none;
+}
+
+.admin-listings-action-dropdown:hover .admin-listings-dropdown-menu {
+  display: block;
+}
+
+.admin-listings-dropdown-menu button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-listings-dropdown-menu button:last-child {
+  border-bottom: none;
+}
+
+.admin-listings-dropdown-menu button:hover:not(:disabled) {
+  background: var(--light-bg);
+}
+
+.admin-listings-dropdown-menu button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-listings-warning-item {
+  color: var(--warning-color);
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.admin-listings-loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.admin-listings-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== ACCESS DENIED / NO DATA ==================== */
+.admin-listings-access-denied,
+.admin-listings-no-data {
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-listings-access-denied h2,
+.admin-listings-no-data p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.admin-listings-access-denied p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* ==================== MODAL OVERLAY ==================== */
+.admin-listings-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==================== MODAL ==================== */
+.admin-listings-payment-modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.admin-listings-modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--light-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.admin-listings-modal-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-listings-close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.admin-listings-close-modal:hover:not(:disabled) {
+  color: var(--danger-color);
+  transform: scale(1.1);
+}
+
+.admin-listings-modal-content {
+  padding: 1.5rem;
+}
+
+/* ==================== INFO GRID ==================== */
+.admin-listings-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-listings-info-grid > div {
+  padding: 0.75rem;
+  background: var(--light-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.admin-listings-info-grid label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.admin-listings-info-grid span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.admin-listings-full-width {
+  grid-column: 1 / -1;
+}
+
+/* ==================== IMAGE GALLERY ==================== */
+.admin-listings-listing-images {
+  margin: 1.5rem 0;
+}
+
+.admin-listings-listing-images h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.admin-listings-image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.admin-listings-image-item {
+  aspect-ratio: 3/2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--light-bg);
+}
+
+.admin-listings-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.admin-listings-image-item:hover img {
+  transform: scale(1.05);
+}
+
+/* ==================== FORM GROUPS ==================== */
+.admin-listings-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.admin-listings-form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.admin-listings-form-group input,
+.admin-listings-form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.admin-listings-form-group input:focus,
+.admin-listings-form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.1);
+}
+
+.admin-listings-form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ==================== MODAL ACTIONS ==================== */
+.admin-listings-modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-listings-modal-actions button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.875rem;
+}
+
+.admin-listings-modal-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.admin-listings-modal-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== MOBILE RESPONSIVE ==================== */
+@media screen and (max-width: 768px) {
+  .admin-listings-header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+  }
+
+  .admin-listings-header-right {
+    width: 100%;
+  }
+
+  .admin-listings-links {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-listings-links::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .admin-listings-btn {
+    white-space: nowrap;
+  }
+
+  .admin-listings-content-scrollable {
+    padding: 1rem;
+  }
+
+  .admin-listings-filter-controls {
+    flex-direction: column;
+  }
+
+  .admin-listings-filter-group,
+  .admin-listings-search-group {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .admin-listings-stats-bar {
+    gap: 1rem;
+    justify-content: flex-start;
+  }
+
+  .admin-listings-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-listings-table thead {
+    display: none;
+  }
+
+  .admin-listings-table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: white;
+  }
+
+  .admin-listings-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .admin-listings-table td:last-child {
+    border-bottom: none;
+  }
+
+  .admin-listings-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 1rem;
+  }
+
+  .admin-listings-type-badge {
+    margin: 0;
+  }
+
+  .admin-listings-listing-actions {
+    justify-content: flex-end;
+  }
+
+  .admin-listings-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-listings-payment-modal {
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+
+  .admin-listings-modal-actions {
+    flex-direction: column;
+  }
+
+  .admin-listings-modal-actions button {
+    width: 100%;
+  }
+
+  .admin-listings-image-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================== TABLET RESPONSIVE ==================== */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .admin-listings-content-scrollable {
+    padding: 1rem;
+  }
+
+  .admin-listings-filter-controls {
+    flex-wrap: wrap;
+  }
+
+  .admin-listings-filter-group,
+  .admin-listings-search-group {
+    min-width: calc(50% - 0.5rem);
+  }
+
+  .admin-listings-table {
+    font-size: 0.8rem;
+  }
+
+  .admin-listings-table th,
+  .admin-listings-table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .admin-listings-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "short_name": "Berariw",
+  "name": "Berariw",
+  "id": "berariw-v4",
+  "description": "Browse cars, houses, and listings",
+  "icons": [
+    {
+      "src": "/pwa_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/?v=4",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "display": "standalone"
+}

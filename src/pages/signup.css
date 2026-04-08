@@ -1,0 +1,526 @@
+/* signup.css - Mobile First CSS - No Spinner */
+
+/* Base mobile styles (Mobile First) */
+.brw-signup-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Main Container */
+.brw-signup-container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 8px 0;
+}
+
+/* Card */
+.brw-signup-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 24px 20px;
+  animation: brw-fadeIn 0.5s ease;
+}
+
+/* Header */
+.brw-signup-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brw-signup-logo {
+  font-size: 44px;
+  margin-bottom: 10px;
+  animation: brw-bounce 1s ease;
+  line-height: 1;
+}
+
+.brw-signup-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 6px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.brw-signup-subtitle {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 0 4px;
+}
+
+.brw-login-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color 0.3s ease;
+  display: inline-block;
+  padding: 4px;
+}
+
+/* Form */
+.brw-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Form Group */
+.brw-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  width: 100%;
+}
+
+.brw-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+/* Required indicator */
+.brw-required {
+  color: #dc3545;
+  font-size: 14px;
+  display: inline-block;
+}
+
+/* Form Inputs - Mobile optimized */
+.brw-form-input {
+  width: 100%;
+  padding: 16px 14px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #333333;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+.brw-form-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.brw-form-input:hover:not(:disabled) {
+  border-color: #999999;
+}
+
+.brw-form-input::placeholder {
+  color: #aaaaaa;
+  opacity: 1;
+  font-size: 15px;
+}
+
+/* Error state */
+.brw-form-input.brw-error {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.brw-form-input.brw-error:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Password input wrapper */
+.brw-password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.brw-password-input {
+  padding-right: 50px !important;
+}
+
+/* Password toggle button (eye icon) - Mobile optimized */
+.brw-password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 20px;
+  line-height: 1;
+  color: #666666;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.brw-password-toggle:active {
+  background-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.brw-password-toggle:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Error Messages - Mobile optimized */
+.brw-error-message-field {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 2px;
+  padding: 6px 12px;
+  animation: brw-slideIn 0.3s ease;
+  font-weight: 500;
+  background: rgba(220, 53, 69, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #dc3545;
+  word-break: break-word;
+}
+
+.brw-error-message-main {
+  background-color: #fff2f2;
+  border-left: 4px solid #dc3545;
+  color: #dc3545;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 4px 0;
+  animation: brw-shake 0.5s ease;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.1);
+  word-break: break-word;
+}
+
+/* Submit Button - Mobile optimized */
+.brw-submit-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.brw-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+.brw-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #a0a0a0 0%, #808080 100%);
+  box-shadow: none;
+}
+
+/* Disabled state for inputs */
+.brw-form-input:disabled {
+  background-color: #f9f9f9;
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: #ddd;
+}
+
+/* Focus visible for accessibility */
+.brw-form-input:focus-visible,
+.brw-submit-button:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes brw-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brw-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brw-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes brw-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-8px); }
+}
+
+/* Small phones (320px and below) */
+@media (max-width: 320px) {
+  .brw-signup-page {
+    padding: 8px;
+  }
+
+  .brw-signup-card {
+    padding: 20px 16px;
+  }
+
+  .brw-signup-title {
+    font-size: 22px;
+  }
+
+  .brw-signup-logo {
+    font-size: 38px;
+  }
+
+  .brw-form-input {
+    padding: 14px 12px;
+  }
+
+  .brw-submit-button {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .brw-password-toggle {
+    width: 40px;
+    height: 40px;
+    right: 6px;
+  }
+  
+  .brw-password-input {
+    padding-right: 46px !important;
+  }
+}
+
+/* Medium phones (321px to 375px) */
+@media (min-width: 321px) and (max-width: 375px) {
+  .brw-signup-card {
+    padding: 22px 18px;
+  }
+
+  .brw-signup-title {
+    font-size: 24px;
+  }
+
+  .brw-signup-logo {
+    font-size: 42px;
+  }
+}
+
+/* Large phones (376px to 425px) */
+@media (min-width: 376px) and (max-width: 425px) {
+  .brw-signup-card {
+    padding: 24px 20px;
+  }
+
+  .brw-signup-title {
+    font-size: 25px;
+  }
+}
+
+/* Landscape mode on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .brw-signup-page {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .brw-signup-card {
+    padding: 16px 20px;
+  }
+
+  .brw-signup-header {
+    margin-bottom: 16px;
+  }
+
+  .brw-signup-logo {
+    font-size: 36px;
+    margin-bottom: 6px;
+  }
+
+  .brw-signup-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .brw-signup-form {
+    gap: 12px;
+  }
+
+  .brw-form-group {
+    gap: 4px;
+  }
+
+  .brw-form-input {
+    padding: 12px 14px;
+  }
+
+  .brw-password-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brw-submit-button {
+    padding: 12px 16px;
+    margin-top: 8px;
+  }
+
+  .brw-error-message-field {
+    padding: 4px 10px;
+  }
+}
+
+/* Tablets (426px and above) */
+@media (min-width: 426px) {
+  .brw-signup-page {
+    padding: 20px;
+  }
+
+  .brw-signup-card {
+    padding: 36px 32px;
+    border-radius: 24px;
+  }
+
+  .brw-signup-header {
+    margin-bottom: 32px;
+  }
+
+  .brw-signup-title {
+    font-size: 30px;
+  }
+
+  .brw-signup-logo {
+    font-size: 52px;
+    margin-bottom: 15px;
+  }
+
+  .brw-signup-subtitle {
+    font-size: 15px;
+  }
+
+  .brw-form-group label {
+    font-size: 14px;
+  }
+
+  .brw-form-input {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .brw-submit-button {
+    padding: 18px 20px;
+    font-size: 16px;
+    border-radius: 14px;
+    margin-top: 20px;
+  }
+
+  .brw-password-toggle {
+    width: 48px;
+    height: 48px;
+    right: 12px;
+    font-size: 22px;
+  }
+
+  .brw-password-input {
+    padding-right: 60px !important;
+  }
+}
+
+/* Prevent zoom on input focus for iOS */
+@media screen and (-webkit-min-device-pixel-ratio: 0) { 
+  select,
+  textarea,
+  input {
+    font-size: 16px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .brw-form-input {
+    border-width: 3px;
+  }
+
+  .brw-required {
+    color: #ff0000;
+  }
+
+  .brw-error-message-field,
+  .brw-error-message-main {
+    border-left-width: 5px;
+  }
+  
+  .brw-submit-button {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .brw-signup-card,
+  .brw-signup-logo,
+  .brw-error-message-field,
+  .brw-error-message-main,
+  .brw-submit-button,
+  .brw-form-input,
+  .brw-password-toggle {
+    animation: none;
+    transition: none;
+  }
+}

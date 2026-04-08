@@ -1,0 +1,1575 @@
+/* =========================
+   MESSAGES PAGE - TELEGRAM STYLE
+   WITH msg CSS PROTECTION
+========================= */
+
+/* msg CSS Protection Classes - Do not override */
+.msg-protected {
+  all: revert !important;
+}
+
+/* Base Container - msg protected */
+.msg-messages-container,
+.messages-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollable Content Area - msg protected */
+.msg-messages-content,
+.messages-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 64px;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Custom Scrollbar - Telegram Style */
+.msg-messages-content::-webkit-scrollbar,
+.messages-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.msg-messages-content::-webkit-scrollbar-track,
+.messages-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.msg-messages-content::-webkit-scrollbar-thumb,
+.messages-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.msg-messages-content::-webkit-scrollbar-thumb:hover,
+.messages-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   FIXED HEADER - Telegram Style
+   msg protected
+========================= */
+
+.msg-messages-header,
+.messages-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #2a6f8f, #0978ac);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.msg-messages-header h1,
+.messages-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+  letter-spacing: -0.3px;
+}
+
+.msg-header-left,
+.msg-header-right,
+.header-left,
+.header-right {
+  width: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.msg-icon-btn,
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msg-icon-btn:hover,
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.msg-badge,
+.badge {
+  min-width: 22px;
+  height: 22px;
+  background: #ff3b30;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* =========================
+   LOADING STATES
+   msg protected
+========================= */
+
+/* Telegram-style spinner */
+.msg-telegram-spinner,
+.telegram-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.msg-spinner-circle,
+.spinner-circle {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #3390ec;
+  border-right: 3px solid #3390ec;
+  border-radius: 50%;
+  animation: telegram-spin 0.8s linear infinite;
+}
+
+@keyframes telegram-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Page Loader */
+.msg-messages-page-loader,
+.messages-page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background: transparent;
+}
+
+/* Modal Loader */
+.msg-modal-loader,
+.modal-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  background: white;
+  border-radius: 12px;
+}
+
+/* Conversations Skeleton */
+.msg-conversations-skeleton,
+.conversations-skeleton {
+  padding: 1rem;
+  background: white;
+  height: 100%;
+}
+
+.msg-skeleton-item,
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.msg-skeleton-avatar,
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msg-skeleton-avatar-spinner,
+.skeleton-avatar-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(52, 152, 219, 0.2);
+  border-top: 2px solid #3390ec;
+  border-radius: 50%;
+  animation: telegram-spin 0.8s linear infinite;
+}
+
+.msg-skeleton-content,
+.skeleton-content {
+  flex: 1;
+}
+
+.msg-skeleton-line,
+.skeleton-line {
+  height: 14px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.msg-skeleton-line-short,
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Error State */
+.msg-messages-error,
+.messages-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+.msg-messages-error h3,
+.messages-error h3 {
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.msg-messages-error p,
+.messages-error p {
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.msg-messages-error button,
+.messages-error button {
+  padding: 8px 24px;
+  background: #3390ec;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.msg-messages-error button:hover,
+.messages-error button:hover {
+  background: #1c6fb4;
+}
+
+/* =========================
+   SIDEBAR & CONVERSATIONS
+   msg protected
+========================= */
+
+.msg-messages-sidebar,
+.messages-sidebar {
+  width: 380px;
+  background: white;
+  border-right: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.msg-sidebar-header,
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  flex-shrink: 0;
+}
+
+.msg-sidebar-header h2,
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+.msg-refresh-btn,
+.refresh-btn {
+  background: none;
+  border: 1px solid #e5e5e5;
+  font-size: 16px;
+  cursor: pointer;
+  color: #666;
+  padding: 8px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.msg-refresh-btn:hover,
+.refresh-btn:hover {
+  background-color: #f5f5f5;
+  transform: rotate(90deg);
+}
+
+.msg-refresh-btn:disabled,
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Conversations List */
+.msg-conversations-list,
+.conversations-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.msg-conversations-list::-webkit-scrollbar,
+.conversations-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.msg-conversations-list::-webkit-scrollbar-track,
+.conversations-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.msg-conversations-list::-webkit-scrollbar-thumb,
+.conversations-list::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+/* Conversation Items */
+.msg-conversation-item,
+.conversation-item {
+  display: flex;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+}
+
+.msg-conversation-item:hover,
+.conversation-item:hover {
+  background: #f5f5f5;
+}
+
+.msg-conversation-item.active,
+.conversation-item.active {
+  background: #e8f4ff;
+  border-left: 3px solid #0088cc;
+}
+
+.msg-conversation-avatar,
+.conversation-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-right: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.msg-car-avatar-image,
+.car-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.msg-admin-icon,
+.admin-icon {
+  background: #6c757d;
+}
+
+.msg-conversation-info,
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.msg-conversation-header,
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.msg-conversation-header h4,
+.conversation-header h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.msg-conversation-time,
+.conversation-time {
+  font-size: 11px;
+  color: #8e8e93;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.msg-conversation-preview,
+.conversation-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.msg-counterparty,
+.counterparty {
+  font-size: 12px;
+  color: #8e8e93;
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.msg-last-message,
+.last-message {
+  margin: 0;
+  font-size: 13px;
+  color: #8e8e93;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+/* Unread States */
+.msg-conversation-item.unread,
+.conversation-item.unread {
+  background: #f0f7ff;
+}
+
+.msg-unread .conversation-header h4,
+.unread .conversation-header h4 {
+  font-weight: 700;
+  color: #000;
+}
+
+.msg-unread .last-message,
+.unread .last-message {
+  font-weight: 600;
+  color: #000;
+}
+
+.msg-unread-badge,
+.unread-badge {
+  background: #0088cc;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 12px;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  margin-left: 8px;
+}
+
+/* Status Badges */
+.msg-status-badge,
+.status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: inline-block;
+}
+
+.msg-status-accepted,
+.status-accepted {
+  background: #e6f7e6;
+  color: #2e7d32;
+}
+
+.msg-status-rejected,
+.status-rejected {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.msg-status-pending,
+.status-pending {
+  background: #fff8e1;
+  color: #f57c00;
+}
+
+.msg-status-cancelled,
+.status-cancelled {
+  background: #f5f5f5;
+  color: #616161;
+}
+
+/* =========================
+   CHAT MAIN AREA
+   msg protected
+========================= */
+
+.msg-chat-main-area,
+.chat-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Chat Header */
+.msg-chat-header,
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  flex-shrink: 0;
+}
+
+.msg-car-info-header,
+.car-info-header {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+.msg-car-image-small,
+.car-image-small {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msg-car-image-small img,
+.car-image-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.msg-car-placeholder,
+.car-placeholder {
+  font-size: 20px;
+  color: #999;
+}
+
+.msg-car-details-header,
+.car-details-header {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg-car-details-header h3,
+.car-details-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msg-car-price-status,
+.car-price-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.msg-price,
+.price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0088cc;
+}
+
+.msg-counterparty-info,
+.counterparty-info {
+  font-size: 13px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msg-header-actions,
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.msg-btn-accept,
+.msg-btn-reject,
+.msg-btn-mark-all-read,
+.btn-accept,
+.btn-reject,
+.btn-mark-all-read {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.msg-btn-accept,
+.btn-accept {
+  background: #e6f7e6;
+  color: #2e7d32;
+}
+
+.msg-btn-accept:hover,
+.btn-accept:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+.msg-btn-reject,
+.btn-reject {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.msg-btn-reject:hover,
+.btn-reject:hover {
+  background: #c62828;
+  color: white;
+}
+
+.msg-btn-mark-all-read,
+.btn-mark-all-read {
+  background: #e3f2fd;
+  color: #0088cc;
+}
+
+.msg-btn-mark-all-read:hover:not(:disabled),
+.btn-mark-all-read:hover:not(:disabled) {
+  background: #0088cc;
+  color: white;
+}
+
+/* =========================
+   MESSAGES AREA - TELEGRAM STYLE BUBBLES
+   FIXED: No horizontal scroll
+========================= */
+
+.msg-messages-area,
+.messages-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  background: #f0f2f5;
+  position: relative;
+}
+
+.msg-messages-list,
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Date Separator - Telegram Style */
+.msg-date-separator,
+.date-separator {
+  text-align: center;
+  margin: 16px 0;
+  position: relative;
+}
+
+.msg-date-separator span,
+.date-separator span {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: #666;
+  display: inline-block;
+}
+
+/* Message Bubble Container - Telegram Layout */
+.msg-message-bubble-container,
+.message-bubble-container {
+  display: flex;
+  margin-bottom: 4px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.msg-message-bubble-container.current-user,
+.message-bubble-container.current-user {
+  justify-content: flex-end;
+}
+
+.msg-message-bubble-container.other-user,
+.message-bubble-container.other-user {
+  justify-content: flex-start;
+}
+
+.msg-message-bubble-container.admin-user,
+.message-bubble-container.admin-user {
+  justify-content: flex-start;
+}
+
+/* Message Bubble Wrapper - Controls max width */
+.msg-message-bubble-wrapper,
+.message-bubble-wrapper {
+  max-width: 70%;
+  min-width: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Message Bubble - Telegram Style with proper text wrapping */
+.msg-message-bubble,
+.message-bubble {
+  padding: 8px 12px;
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.4;
+  font-size: 14px;
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Sent Messages (Current User) - Telegram Blue */
+.msg-message-bubble.sent,
+.message-bubble.sent {
+  background: #0088cc;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Received Messages (Other User) - Telegram White */
+.msg-message-bubble.received,
+.message-bubble.received {
+  background: white;
+  color: #000;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Admin Messages */
+.msg-message-bubble.admin-message,
+.message-bubble.admin-message {
+  background: #f0f0f0;
+  border-left: 3px solid #0088cc;
+}
+
+/* Message Content - Handles long text */
+.msg-message-content,
+.message-content {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.msg-message-content p,
+.message-content p {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Handle long URLs and words without spaces */
+.msg-message-content p a,
+.message-content p a {
+  word-break: break-all;
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Message Time - Telegram Style */
+.msg-message-time,
+.message-time {
+  font-size: 10px;
+  opacity: 0.7;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+  letter-spacing: 0.2px;
+}
+
+/* Sent message time color */
+.msg-message-bubble.sent .message-time,
+.message-bubble.sent .message-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Received message time color */
+.msg-message-bubble.received .message-time,
+.message-bubble.received .message-time {
+  color: #8e8e93;
+}
+
+/* Unread Message Indicator */
+.msg-message-bubble.unread,
+.message-bubble.unread {
+  background: #fff3e0;
+}
+
+.msg-unread-message-text,
+.unread-message-text {
+  font-weight: 600;
+}
+
+.msg-unread-indicator-dot,
+.unread-indicator-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff3b30;
+  border-radius: 50%;
+  margin-left: 4px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Notification Styles */
+.msg-notification-header,
+.notification-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.msg-notification-badge,
+.notification-badge {
+  font-size: 14px;
+}
+
+.msg-notification-title,
+.notification-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+/* Offer Message Styles */
+.msg-message-bubble.offer-message,
+.message-bubble.offer-message {
+  background: #e8f4ff;
+  border: 1px solid #0088cc;
+}
+
+.msg-offer-badge,
+.offer-badge {
+  background: #0088cc;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.msg-offer-amount,
+.offer-amount {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0088cc;
+}
+
+/* System Message Styles */
+.msg-message-bubble.system-message,
+.message-bubble.system-message {
+  background: #f0f0f0;
+  text-align: center;
+  font-style: italic;
+}
+
+.msg-system-badge,
+.system-badge {
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+/* =========================
+   MESSAGE FOOTER
+   msg protected
+========================= */
+
+.msg-message-footer,
+.message-footer {
+  padding: 12px 20px;
+  background: white;
+  border-top: 1px solid #e5e5e5;
+  flex-shrink: 0;
+}
+
+.msg-footer-input-wrapper,
+.footer-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.msg-footer-textarea,
+.footer-textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 100px;
+  padding: 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  transition: all 0.2s;
+  font-family: inherit;
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.msg-footer-textarea:focus,
+.footer-textarea:focus {
+  border-color: #0088cc;
+  box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+}
+
+.msg-footer-send-btn,
+.footer-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0088cc;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.msg-footer-send-btn:hover:not(:disabled),
+.footer-send-btn:hover:not(:disabled) {
+  background: #006699;
+  transform: scale(1.05);
+}
+
+.msg-footer-send-btn:disabled,
+.footer-send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.msg-footer-hint,
+.footer-hint {
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* =========================
+   MOBILE CHAT VIEW
+   msg protected
+========================= */
+
+.msg-mobile-chat-view,
+.mobile-chat-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.msg-mobile-chat-header,
+.mobile-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.msg-back-button,
+.back-button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0088cc;
+}
+
+.msg-chat-header-info,
+.chat-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg-chat-header-info h3,
+.chat-header-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msg-chat-header-info p,
+.chat-header-info p {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Mobile Messages Area */
+.msg-mobile-chat-main,
+.mobile-chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================
+   EMPTY STATES
+   msg protected
+========================= */
+
+.msg-empty-conversations,
+.msg-no-conversation-selected,
+.msg-empty-messages,
+.msg-welcome-screen,
+.empty-conversations,
+.no-conversation-selected,
+.empty-messages,
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.msg-empty-icon,
+.msg-welcome-icon,
+.msg-empty-chat-icon,
+.empty-icon,
+.welcome-icon,
+.empty-chat-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.msg-welcome-screen h2,
+.welcome-screen h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #1a1a1a;
+}
+
+.msg-welcome-screen p,
+.welcome-screen p {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  max-width: 300px;
+}
+
+.msg-btn-browse,
+.btn-browse {
+  padding: 10px 24px;
+  background: #0088cc;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.msg-btn-browse:hover,
+.btn-browse:hover {
+  background: #006699;
+}
+
+/* =========================
+   MODAL STYLES
+   msg protected
+========================= */
+
+.msg-modal-overlay,
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+}
+
+.msg-modal-overlay.active,
+.modal-overlay.active {
+  display: flex;
+}
+
+.msg-listing-detail-modal,
+.msg-message-modal-content,
+.listing-detail-modal,
+.new-conversation-modal .message-modal-content {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+.msg-modal-header,
+.modal-header {
+  padding: 16px 20px;
+  background: #0088cc;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.msg-modal-header h2,
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.msg-modal-close-btn,
+.modal-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.msg-modal-close-btn:hover,
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.msg-modal-content,
+.modal-content {
+  padding: 20px;
+  overflow-y: auto;
+  max-height: calc(80vh - 70px);
+}
+
+/* New Conversation Modal */
+.msg-message-modal-car-info,
+.message-modal-car-info {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.msg-modal-car-image,
+.modal-car-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.msg-modal-car-image img,
+.modal-car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.msg-modal-car-text,
+.modal-car-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg-modal-car-title,
+.modal-car-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msg-modal-car-price,
+.modal-car-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #28a745;
+}
+
+.msg-message-modal-input-area,
+.message-modal-input-area {
+  margin-bottom: 16px;
+}
+
+.msg-modal-message-input,
+.modal-message-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 14px;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.msg-modal-message-input:focus,
+.modal-message-input:focus {
+  outline: none;
+  border-color: #0088cc;
+}
+
+.msg-modal-actions,
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.msg-modal-cancel-btn,
+.msg-modal-send-btn,
+.modal-cancel-btn,
+.modal-send-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.msg-modal-cancel-btn,
+.modal-cancel-btn {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.msg-modal-cancel-btn:hover,
+.modal-cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+.msg-modal-send-btn,
+.modal-send-btn {
+  background: #0088cc;
+  color: white;
+}
+
+.msg-modal-send-btn:hover:not(:disabled),
+.modal-send-btn:hover:not(:disabled) {
+  background: #006699;
+}
+
+.msg-modal-send-btn:disabled,
+.modal-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.msg-modal-hint,
+.modal-hint {
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* =========================
+   FOOTER NAVIGATION
+   msg protected
+========================= */
+
+.msg-footer-navigation,
+.footer-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: white;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+}
+
+.msg-nav-item,
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.msg-nav-item.active,
+.nav-item.active {
+  color: #0088cc;
+}
+
+.msg-nav-icon,
+.nav-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.msg-nav-label,
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .msg-messages-sidebar,
+  .messages-sidebar {
+    width: 100%;
+  }
+  
+  .msg-chat-main-area,
+  .chat-main-area {
+    width: 100%;
+  }
+  
+  .msg-message-bubble-wrapper,
+  .message-bubble-wrapper {
+    max-width: 85%;
+  }
+  
+  .msg-messages-header,
+  .messages-header {
+    height: 60px;
+  }
+  
+  .msg-messages-content,
+  .messages-content {
+    padding-top: 60px;
+  }
+  
+  .msg-messages-area,
+  .messages-area {
+    padding: 12px;
+  }
+}
+
+@media (min-width: 769px) {
+  .msg-messages-container.desktop,
+  .messages-container.desktop {
+    flex-direction: row;
+  }
+  
+  .msg-messages-sidebar,
+  .messages-sidebar {
+    width: 350px;
+  }
+  
+  .msg-chat-main-area,
+  .chat-main-area {
+    flex: 1;
+  }
+}
+
+/* Handle extremely long words (like URLs) */
+.msg-message-bubble,
+.message-bubble {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Ensure images in messages don't cause overflow */
+.msg-message-bubble img,
+.message-bubble img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Message bubble with media */
+.msg-message-bubble.has-media,
+.message-bubble.has-media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.msg-message-bubble.has-media .message-content,
+.message-bubble.has-media .message-content {
+  padding: 8px 12px;
+}

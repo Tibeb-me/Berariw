@@ -1,0 +1,1316 @@
+/* ===============================
+   PAGE WRAPPER (Native App Style)
+================================= */
+.dash-listing-detail-page {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff; /* Pure white unified background */
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ===============================
+   SCROLLABLE CONTENT AREA
+================================= */
+.dash-listing-detail-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff; /* Unified white background */
+  padding-bottom: 90px; /* Space for fixed bottom bar */
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for cleaner look */
+.dash-listing-detail-content::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ===== REFERRAL BANNER STYLES ===== */
+.dash-referral-banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  animation: slideDown 0.3s ease-out;
+}
+
+.dash-referral-banner i {
+  font-size: 18px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== SHARE MODAL STYLES ===== */
+.dash-share-modal-content {
+  max-width: 500px !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dash-share-modal-body {
+  padding: 28px 24px;
+  text-align: center;
+  background: white;
+}
+
+.dash-share-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #f59e0b;
+}
+
+.dash-share-modal-body h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+}
+
+.dash-share-description {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.dash-share-form {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.dash-share-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.dash-required {
+  color: #dc2626;
+}
+
+.dash-share-phone-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.dash-share-phone-input:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.dash-share-phone-input:disabled {
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.dash-share-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #fef2f2;
+  border-radius: 6px;
+}
+
+.dash-share-hint {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.dash-share-success-hint {
+  color: #10b981;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* ===== GENERATED LINK STYLES ===== */
+.dash-generated-link-container {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dash-generated-link {
+  background-color: white;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
+  font-size: 14px;
+  color: #1f2937;
+  word-break: break-all;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.dash-link-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.dash-link-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+}
+
+.dash-link-action-btn i {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.dash-link-action-btn:hover:not(:disabled) {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.dash-copy-link-btn.dash-copied {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.dash-copy-link-btn.dash-copied i {
+  color: white;
+}
+
+.dash-link-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== SHARE MODAL ACTION BUTTONS ===== */
+.dash-share-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.dash-share-cancel-btn,
+.dash-share-submit-btn,
+.dash-share-done-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.dash-share-cancel-btn {
+  background-color: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+}
+
+.dash-share-cancel-btn:hover:not(:disabled) {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.dash-share-submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.dash-share-submit-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+}
+
+.dash-share-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dash-share-done-btn {
+  background-color: #10b981;
+  color: white;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.dash-share-done-btn:hover {
+  background-color: #059669;
+}
+
+/* ===== AGENT SALE BUTTON STYLES ===== */
+.dash-share-earn-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-share-earn-btn i {
+  color: white !important;
+}
+
+.dash-share-earn-btn::before {
+  content: '💰';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: left 0.2s ease, opacity 0.2s ease;
+  font-size: 16px;
+}
+
+.dash-share-earn-btn:hover::before {
+  left: 16px;
+  opacity: 1;
+}
+
+.dash-share-earn-btn span {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.dash-share-earn-btn:hover span {
+  transform: translateX(20px);
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 640px) {
+  .dash-share-modal-body {
+    padding: 20px 16px;
+  }
+  
+  .dash-share-icon {
+    font-size: 40px;
+  }
+  
+  .dash-share-modal-body h3 {
+    font-size: 20px;
+  }
+  
+  .dash-link-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .dash-link-action-btn {
+    width: 100%;
+  }
+  
+  .dash-share-modal-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  
+  .dash-share-cancel-btn,
+  .dash-share-submit-btn,
+  .dash-share-done-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .dash-referral-banner {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-generated-link {
+    font-size: 12px;
+    padding: 12px;
+  }
+  
+  .dash-link-action-btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .dash-share-phone-input {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+  
+  .dash-share-modal-body h3 {
+    font-size: 18px;
+  }
+  
+  .dash-share-description {
+    font-size: 14px;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.dash-single-action {
+  justify-content: center;
+}
+
+.dash-text-center {
+  text-align: center;
+}
+
+.dash-mt-4 {
+  margin-top: 16px;
+}
+
+.dash-mb-4 {
+  margin-bottom: 16px;
+}
+
+/* Smooth scrolling and better touch targets */
+@media (hover: none) and (pointer: coarse) {
+  .dash-link-action-btn,
+  .dash-share-cancel-btn,
+  .dash-share-submit-btn,
+  .dash-share-done-btn {
+    min-height: 44px;
+  }
+  
+  .dash-share-phone-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+/* ===============================
+   HEADER SECTION
+================================= */
+.dash-detail-header {
+  padding: 20px 16px 12px;
+  background: #ffffff; /* Unified background */
+  margin-bottom: 0; /* No gap */
+}
+
+.dash-detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dash-detail-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000000;
+  margin: 0;
+  flex: 1;
+}
+
+.dash-detail-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.dash-detail-subtitle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.dash-detail-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.dash-detail-owner-badge {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ===============================
+   BADGES
+================================= */
+.dash-detail-badge-container {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.dash-detail-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.dash-sale {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.dash-rent {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dash-wanted {
+  background: #fff7ed;
+  color: #9a3412;
+}
+/* ===============================
+   IMAGE GALLERY - FULL IMAGE DISPLAY (NO CROP, NO ZOOM)
+================================= */
+.dash-detail-image-gallery {
+  background: #ffffff;
+  padding: 0;
+  margin-bottom: 0;
+  width: 100%;
+  position: relative;
+  overflow: visible; /* Changed from hidden to visible */
+}
+
+/* Image Wrapper - White background for empty spaces */
+.dash-detail-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: visible; /* Changed from hidden to visible - this was the problem! */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Slide container for swipe */
+.dash-detail-slides {
+  display: flex;
+  transition: transform 0.35s ease;
+  touch-action: pan-x;
+  width: 100%;
+  height: 100%;
+}
+
+/* Individual Image - Full display without cropping */
+.dash-detail-main-image {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: contain; /* Shows full image without cropping */
+  object-position: center;
+  display: block;
+  background: white;
+}
+
+/* Navigation Buttons for Desktop/Tablet */
+.dash-detail-image-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e293b;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.dash-detail-image-nav-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Hide nav buttons on mobile (swipe only) */
+@media (max-width: 768px) {
+  .dash-detail-image-nav-btn {
+    display: none;
+  }
+}
+
+/* Show nav buttons on desktop/tablet */
+@media (min-width: 769px) {
+  .dash-detail-prev-btn {
+    left: 12px;
+  }
+
+  .dash-detail-next-btn {
+    right: 12px;
+  }
+
+  .dash-detail-image-nav-btn:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+}
+
+/* Image counter */
+.dash-detail-image-counter {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+
+/* Dots indicators */
+.dash-detail-image-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.dash-detail-image-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.dash-detail-image-dot.dash-active {
+  width: 20px;
+  border-radius: 10px;
+  background: #2563eb;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .dash-detail-image-wrapper {
+    aspect-ratio: 3 / 2;
+  }
+}
+/* ===============================
+   DETAILS SECTION (UNIFIED CARD)
+================================= */
+.dash-detail-section {
+  background: #ffffff; /* Unified background */
+  padding: 15px 14px;
+  margin-bottom: 0; /* No gaps between sections */
+  border-bottom: 1px solid #f6f6f7; /* Very subtle separator */
+}
+
+.dash-detail-section:last-child {
+  border-bottom: none; /* Remove border from last section */
+}
+
+.dash-detail-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 13px 0;
+  color: #0f172a;
+}
+
+/* Unified grid with no gaps between items */
+.dash-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0; /* NO GAPS between items */
+  background: #ffffff; /* Single unified background */
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9; /* Very subtle border */
+}
+
+.dash-detail-item {
+  padding: 13px;
+  background: #ffffff; /* All items share same background */
+  border-bottom: 1px solid #f1f5f9;
+  border-right: 1px solid #f1f5f9;
+}
+
+/* Remove borders for clean grid */
+.dash-detail-item:nth-child(even) {
+  border-right: none;
+}
+
+.dash-detail-item:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.dash-detail-label {
+  font-size: 16px;
+  color: #00050c;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.dash-detail-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.dash-detail-highlight {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ===============================
+   DESCRIPTION
+================================= */
+.dash-detail-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+/* ===============================
+   FIXED BOTTOM ACTION BAR (Native Style)
+================================= */
+.dash-detail-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff; /* Native card-like background */
+  padding: 14px 16px;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08); /* soft elevation */
+  z-index: 1000;
+  border-top: 1px solid #e5e7eb; /* subtle native separator */
+  display: flex;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Safe area support (iPhone notch / modern devices) */
+@supports (padding: max(0px)) {
+  .dash-detail-actions {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Button container */
+.dash-detail-primary-actions {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Base button style */
+.dash-detail-action-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 14px; /* slightly more rounded */
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  user-select: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* Call button - Vibrant Green */
+.dash-detail-call-btn {
+  background: #10b981; /* professional native green */
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+
+.dash-detail-call-btn:hover {
+  background: #059669;
+}
+
+/* Message button - Native Blue */
+.dash-detail-message-btn {
+  background: #3b82f6; /* professional native blue */
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+}
+
+.dash-detail-message-btn:hover {
+  background: #2563eb;
+}
+
+/* Share button - Neutral Gray */
+.dash-detail-share-btn {
+  background: #6b7280; /* professional native gray */
+  box-shadow: 0 4px 14px rgba(107, 114, 128, 0.3);
+}
+
+.dash-detail-share-btn:hover {
+  background: #4b5563;
+}
+
+/* Active / pressed state */
+.dash-detail-action-btn:active {
+  transform: scale(0.96);
+  opacity: 0.92;
+}
+
+/* Disabled state */
+.dash-detail-action-btn:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Mobile-friendly adjustments */
+@media (max-width: 480px) {
+  .dash-detail-action-btn {
+    font-size: 15px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .dash-detail-primary-actions {
+    gap: 8px;
+  }
+}
+
+/* BACK ARROW REMOVED - using native navigation */
+
+/* Share button (floating top right) - Keep this for share functionality */
+.dash-detail-share-btn-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  backdrop-filter: blur(8px);
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dash-detail-share-btn-floating:active {
+  transform: scale(0.92);
+}
+
+/* ===============================
+   MESSAGE MODAL (Centered)
+================================= */
+.dash-detail-message-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.dash-detail-message-modal-content {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeInScale 0.25s ease-out;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dash-detail-message-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dash-detail-message-modal-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.dash-detail-message-modal-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: none;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dash-detail-message-modal-close-btn:active {
+  background: #e2e8f0;
+}
+
+/* Car info in modal */
+.dash-detail-message-modal-car-info {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 16px;
+}
+
+.dash-detail-message-modal-car-image img {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.dash-detail-message-car-placeholder {
+  width: 80px;
+  height: 80px;
+  background: #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #94a3b8;
+}
+
+.dash-detail-message-modal-car-details {
+  flex: 1;
+}
+
+.dash-detail-message-modal-car-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.dash-detail-message-modal-car-price {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 4px 0;
+}
+
+.dash-detail-message-modal-car-location {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Textarea */
+.dash-detail-message-textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 14px;
+  font-size: 15px;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  margin-bottom: 8px;
+  background: #f8fafc;
+}
+
+.dash-detail-message-textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dash-detail-message-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.dash-detail-message-hint {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+/* Modal action buttons - DIFFERENT COLORS */
+.dash-detail-message-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dash-detail-message-cancel-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.dash-detail-message-send-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.dash-detail-view-conversation-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.dash-detail-close-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.dash-detail-message-cancel-btn:active,
+.dash-detail-message-send-btn:active,
+.dash-detail-view-conversation-btn:active,
+.dash-detail-close-btn:active {
+  transform: scale(0.97);
+}
+
+/* Success state in modal */
+.dash-detail-message-success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.dash-detail-success-icon {
+  font-size: 56px;
+  color: #22c55e;
+  margin-bottom: 16px;
+}
+
+.dash-detail-message-success h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.dash-detail-message-success p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.dash-detail-success-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.dash-detail-success-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===============================
+   LIGHTBOX
+================================= */
+.dash-detail-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.dash-detail-lightbox-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-detail-lightbox-image-container {
+  max-width: 95%;
+  max-height: 80%;
+}
+
+.dash-detail-lightbox-image {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.dash-detail-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.dash-detail-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.dash-detail-lightbox-prev {
+  left: 20px;
+}
+
+.dash-detail-lightbox-next {
+  right: 20px;
+}
+
+.dash-detail-lightbox-counter {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(4px);
+}
+
+/* ===============================
+   LOADING & ERROR STATES
+================================= */
+.dash-detail-loading,
+.dash-detail-error {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  font-size: 16px;
+  color: #64748b;
+  background: #ffffff; /* Unified background */
+}
+
+.dash-detail-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.dash-detail-error-icon {
+  font-size: 56px;
+  color: #ef4444;
+  margin-bottom: 16px;
+}
+
+.dash-detail-error-btn {
+  margin-top: 24px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* ===============================
+   UTILITIES
+================================= */
+.dash-detail-container {
+  padding-bottom: 0; /* Handled by content padding */
+}
+
+/* No image placeholder */
+.dash-detail-no-image-slide {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 15px;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.dash-detail-no-image-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+/* Agent Badge Header */
+.dash-agent-badge-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 60px 16px 0 16px;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
+.dash-agent-badge-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-size: 13px;
+}
+
+.dash-agent-icon {
+  font-size: 16px;
+}
+
+.dash-agent-text {
+  font-weight: 500;
+}
